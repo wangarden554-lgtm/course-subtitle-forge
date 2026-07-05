@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Alignment summary",
+  "type": "object",
+  "required": [
+    "selected",
+    "aligned_success",
+    "unresolved",
+    "text_changed",
+    "cue_count_changed",
+    "local_hash_mismatch",
+    "nas_hash_mismatch",
+    "video_modified"
+  ],
+  "properties": {
+    "selected": {"type": "integer", "minimum": 0},
+    "excluded": {"type": "integer", "minimum": 0},
+    "aligned_success": {"type": "integer", "minimum": 0},
+    "unresolved": {"type": "integer", "minimum": 0},
+    "text_changed": {"type": "integer", "minimum": 0},
+    "cue_count_changed": {"type": "integer", "minimum": 0},
+    "local_hash_mismatch": {"type": "integer", "minimum": 0},
+    "nas_hash_mismatch": {"type": "integer", "minimum": 0},
+    "video_modified": {"type": "integer", "minimum": 0},
+    "backup_root": {"type": ["string", "null"]},
+    "model_route": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}
+

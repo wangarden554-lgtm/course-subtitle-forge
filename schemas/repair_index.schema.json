@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repair index",
+  "type": "object",
+  "required": ["repairs"],
+  "properties": {
+    "repairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repair_key", "video_rel", "range_ms", "status"],
+        "properties": {
+          "repair_key": {"type": "string", "minLength": 1},
+          "video_rel": {"type": "string", "minLength": 1},
+          "range_ms": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {"type": "integer", "minimum": 0}
+          },
+          "status": {
+            "type": "string",
+            "enum": ["REPAIRED_OK", "NEEDS_BOUNDARY_REVIEW", "FAILED", "SKIPPED_SILENCE"]
+          },
+          "patch_path": {"type": ["string", "null"]},
+          "source": {"type": ["string", "null"]}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
+

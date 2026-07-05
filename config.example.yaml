@@ -1,0 +1,43 @@
+project_root: "/path/to/project"
+course_root: "/path/to/course_root"
+nas_course_root: "/Volumes/NAS/Courses/course_root"
+
+scope:
+  include:
+    - "01.SubjectA"
+    - "02.SubjectB"
+  exclude:
+    - "00.Intro"
+    - "04.Summary"
+  start_after:
+    relative_path: "01.SubjectA/01.Lesson/08.video.mp4"
+
+asr:
+  provider: "mimo_or_openai_compatible"
+  base_url_env: "ASR_BASE_URL"
+  api_key_env: "ASR_API_KEY"
+  model: "asr-model-name"
+  chunk_seconds: 120
+  overlap_seconds: 2
+  concurrency: 1
+
+llm_editing:
+  model: "gpt-5.5"
+  preserve_cue_count: true
+  preserve_time_axis: true
+
+alignment:
+  primary_forced_aligner: "qwen3-forced-aligner"
+  fallback_aligner: "stable-ts"
+  fallback_asr: "whisper-large-v3"
+  window_seconds: 240
+  window_overlap_seconds: 30
+  preserve_text: true
+
+safety:
+  dry_run_first: true
+  backup_before_replace: true
+  atomic_replace: true
+  hash_verify: true
+  never_modify_video: true
+

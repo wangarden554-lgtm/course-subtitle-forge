@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Coverage audit",
+  "type": "object",
+  "required": ["counts", "videos"],
+  "properties": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "videos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["video_rel", "status", "gaps"],
+        "properties": {
+          "video_rel": {"type": "string"},
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETE",
+              "COMPLETE_WITH_REPAIR",
+              "UNRESOLVED_GAP",
+              "UNRESOLVED_CONTENT_FAILURE",
+              "REQUIRES_REVIEW",
+              "NOT_READY",
+              "EXCLUDED_BY_USER"
+            ]
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
+

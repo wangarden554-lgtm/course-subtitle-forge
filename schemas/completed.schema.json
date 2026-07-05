@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Completed task row",
+  "type": "object",
+  "required": ["task_key", "video_rel", "start_ms", "end_ms", "status"],
+  "properties": {
+    "task_key": {"type": "string", "minLength": 1},
+    "video_rel": {"type": "string", "minLength": 1},
+    "start_ms": {"type": "integer", "minimum": 0},
+    "end_ms": {"type": "integer", "exclusiveMinimum": 0},
+    "status": {
+      "type": "string",
+      "enum": ["SUCCESS", "SKIPPED", "FAILED_TRANSPORT", "FAILED_CONTENT", "DEFERRED"]
+    },
+    "input_sha256": {"type": ["string", "null"]},
+    "output_path": {"type": ["string", "null"]},
+    "created_at": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}
+

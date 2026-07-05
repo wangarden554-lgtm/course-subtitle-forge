@@ -1,0 +1,25 @@
+project_root: "/path/to/project"
+course_root: "/path/to/course_root"
+nas_course_root: "/Volumes/NAS/Courses/course_root"
+
+scope:
+  include:
+    - "01.SubjectA"
+    - "02.SubjectB"
+  exclude:
+    - "00.Intro"
+    - "99.Archive"
+
+sync:
+  plan_path: "/path/to/project/state/sync_plan.json"
+  backup_root: "/Volumes/NAS/Courses/_subtitle_backup"
+  use_delete: false
+  temp_suffix: ".tmp"
+
+safety:
+  dry_run_first: true
+  backup_before_replace: true
+  atomic_replace: true
+  hash_verify: true
+  never_modify_video: true
+

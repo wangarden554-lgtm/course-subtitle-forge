@@ -1,0 +1,23 @@
+project_root: "/path/to/project"
+course_root: "/path/to/course_root"
+
+scope:
+  include:
+    - "01.SubjectA"
+  exclude:
+    - "00.Intro"
+
+asr:
+  provider: "local"
+  model: "whisper-small"
+  chunk_seconds: 120
+  overlap_seconds: 2
+  concurrency: 1
+
+safety:
+  dry_run_first: true
+  backup_before_replace: true
+  atomic_replace: true
+  hash_verify: true
+  never_modify_video: true
+
