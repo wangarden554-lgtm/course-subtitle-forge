@@ -1,5 +1,7 @@
 # Pipeline Overview Prompt
 
+> 新制作可观看字幕时，优先采用 [Whisper + MiMo 单视频流程](../docs/watchable-subtitle-workflow.md) 及 [执行提示词](../prompts/09_watchable_subtitle_production.md)。本文件以下保留原有批处理/同步流程，不是新路线的必经步骤。
+
 ## Task Goal
 
 Turn an authorized course video directory into verified final SRT subtitles using a resumable, auditable pipeline.
