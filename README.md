@@ -10,6 +10,15 @@ This repository contains reusable workflow prompts, safety rules, schemas, and l
 
 Languages: [English](README.md) | [简体中文](README.zh-CN.md)
 
+## 制作新字幕：推荐入口（2026-09）
+
+用户实际看课确认可用的流程是：**Whisper 原生时间 → MiMo 正文 → 局部映射 → GPT 保守校订 → 独立 SRT**。
+
+- [完整操作规程、参数与验收清单](docs/watchable-subtitle-workflow.md)
+- [下次可直接交给 Codex 的执行提示词](prompts/09_watchable_subtitle_production.md)
+
+先用这条路线完成一集并实际播放验收。下面的批处理、既有字幕强制对齐和 NAS 同步是其他任务的工具；不应自动接入本路线。此入口提供可复用规程与提示词，尚无一键生产脚本。
+
 ## Suitable Use Cases / 适用场景
 
 - You own or are authorized to process long-form course videos.
@@ -30,7 +39,7 @@ Languages: [English](README.md) | [简体中文](README.zh-CN.md)
 
 不适合用来下载盗版课程、绕过 DRM、分发版权字幕、伪造 ASR 结果、无备份覆盖文件，或把局部漂移问题粗暴处理成全局固定偏移。
 
-## Core Workflow / 核心流程
+## Legacy Batch Workflow / 原有批处理流程
 
 ```mermaid
 flowchart LR
@@ -78,7 +87,7 @@ Edit `config.yaml` with placeholder-free local paths that you are authorized to 
 
 中文要点：`project_root` 是状态与报告目录，`course_root` 是课程根目录，`nas_course_root` 是可选 NAS 目标目录，`scope` 控制纳入/排除范围，`asr`、`llm_editing`、`alignment` 和 `safety` 分别控制模型与写入安全策略。
 
-## Recommended Workflow / 推荐工作流
+## Legacy Batch Steps / 原有批处理步骤
 
 1. Run a read-only inventory and scope check.
 2. Run batch ASR with concurrency 1 until the provider and machine are stable.

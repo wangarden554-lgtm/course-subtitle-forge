@@ -1,5 +1,7 @@
 # Workflow Checklist
 
+> 新制作可观看字幕时，优先采用 [Whisper + MiMo 单视频流程](watchable-subtitle-workflow.md) 及 [执行提示词](../prompts/09_watchable_subtitle_production.md)。本文件以下保留原有批处理/同步流程，不是新路线的必经步骤。
+
 ## Preflight
 
 - [ ] Confirm content rights.

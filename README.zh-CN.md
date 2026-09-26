@@ -6,6 +6,15 @@
 
 Languages: [English](README.md) | [简体中文](README.zh-CN.md)
 
+## 制作新字幕：推荐入口（2026-09）
+
+用户实际看课确认可用的流程是：**Whisper 原生时间 → MiMo 正文 → 局部映射 → GPT 保守校订 → 独立 SRT**。
+
+- [完整操作规程、参数与验收清单](docs/watchable-subtitle-workflow.md)
+- [下次可直接交给 Codex 的执行提示词](prompts/09_watchable_subtitle_production.md)
+
+先用这条路线完成一集并实际播放验收。下面的批处理、既有字幕强制对齐和 NAS 同步是其他任务的工具；不应自动接入本路线。此入口提供可复用规程与提示词，尚无一键生产脚本。
+
 ## 适用场景
 
 - 你拥有或被授权处理长视频课程。
@@ -22,7 +31,7 @@ Languages: [English](README.md) | [简体中文](README.zh-CN.md)
 - 用一个全局固定偏移替代局部时间轴漂移校准。
 - 没有计划、备份、原子替换和 hash 验证就直接覆盖文件。
 
-## 核心流程
+## 原有批处理流程
 
 ```mermaid
 flowchart LR
@@ -66,7 +75,7 @@ cp .env.example .env
 - `alignment`：强制对齐主模型、fallback 模型和窗口配置。
 - `safety`：dry-run、备份、原子替换、hash 验证和视频不可变规则。
 
-## 推荐工作流
+## 原有批处理步骤
 
 1. 先做只读 inventory 和 scope 检查。
 2. 从并发 1 开始批量 ASR，直到 provider 和本机资源稳定。
